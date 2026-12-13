@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the project and include the repository URL and commit used for verification."
+type: software
+version: "1.0.0"
+date-released: "2026-12-13"
+repository-code: "https://github.com/yuhub233/L-Tetromino-76"
+url: "https://yuhub233.github.io/L-Tetromino-76/"
+title: "76 L tetrominoes in a balanced rectangle"
+authors:
+  - name: "L-Tetromino-76 contributors"
+abstract: >-
+  A certificate for a balanced 16 by 19 tiling by 76 L tetrominoes,
+  together with checkers and two exhaustive searches for the unrestricted
+  minimum with neighbour counts four and six.
+keywords:
+  - polyominoes
+  - balanced tilings
+  - exhaustive enumeration
+  - computational mathematics

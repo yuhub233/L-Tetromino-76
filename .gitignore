@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.dll
+*.obj
+*.exe
+*.exp
+*.lib
+*.o
+.DS_Store
+Thumbs.db
+/search/enumerate
+/search/recomputed.txt
+/search/second-check/recomputed.txt

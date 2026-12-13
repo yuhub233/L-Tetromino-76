@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Explore the smallest balanced {4,6} rectangle of L tetrominoes. A 16 by 19 grid, 76 tiles and 190 adjacent pairs.">
+<title>76 L tetrominoes in a balanced rectangle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23127263' d='M5 1h10v20h11v10H5z'/%3E%3C/svg%3E">
+<script>
+const preferred = new URLSearchParams(location.search).get('lang') || navigator.language;
+document.documentElement.lang = /^zh/i.test(preferred) ? 'zh-CN' : 'en';
+</script>
+<style>
+:root {--paper:#fbfaf5;--ink:#172e36;--dim:#4e666a;--line:#c9d3cf;--accent:#096557;--mint:#b2dfd0;--apricot:#f5bc7b;--ghost:#ebeee7;--faint:#c4cfca;--selected:#103e40;--selectedText:#fff;--outline:#172e36;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-padding-top:20px}html[lang=en] [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 system-ui,'Segoe UI','Microsoft YaHei',sans-serif}main{max-width:1130px;margin:auto;padding:0 44px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}button{font:inherit;background:none;color:var(--accent);cursor:pointer;border:0;padding:0}a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}button:disabled{color:var(--dim);opacity:.55;cursor:default;text-decoration:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header,nav,.brand,.legend,.line,footer{display:flex;align-items:center}header,footer,.line{justify-content:space-between}header{min-height:75px;border-bottom:1px solid var(--line);font-size:14px}nav{gap:26px}nav a{color:var(--ink);text-decoration:none}.brand{gap:11px;font-weight:650}.brand b{font-size:23px;letter-spacing:-1px}.brand span{color:var(--dim);font-weight:450;border-left:1px solid var(--line);padding-left:13px;margin-left:3px}#language{border:1px solid var(--line);border-radius:30px;font-size:14px;min-width:76px;padding:5px 14px;font-weight:600}#language:hover,.pick:hover{background:var(--ghost);text-decoration:none}
+.hero{display:grid;grid-template-columns:44fr 49fr;grid-template-rows:auto auto;column-gap:7%;padding:36px 0 40px;align-items:center}article{grid-column:1;align-self:end}figure{margin:0;grid-area:1/2/3/3;min-width:0}.eyebrow,figcaption,.meta{font:600 12px/1.45 Consolas,'Courier New',monospace;letter-spacing:.105em;text-transform:uppercase;color:var(--accent)}h1,h2,p{margin:0}h1{font:normal clamp(76px,9.3vw,122px)/1.01 var(--serif);letter-spacing:-.035em;margin:9px 0 16px}h1 span{font-size:.65em;letter-spacing:-.045em}h1 [lang=zh-CN]{font:600 .53em/1.2 system-ui,'Microsoft YaHei',sans-serif;letter-spacing:-.055em}article>p:not(.eyebrow){max-width:42ch}article strong{font-weight:650}html[lang=zh-CN] article>p:not(.eyebrow){line-height:1.87}.legend{gap:8px 24px;flex-wrap:wrap;font-size:15px;margin:21px 0 27px}.legend>div{white-space:nowrap;display:flex;gap:8px;align-items:center}.legend i{height:16px;width:16px;border-radius:3px;background:var(--mint);border:1px solid var(--outline)}.legend div+div i{background:var(--apricot)}
+.inspect{align-self:start;grid-column:1;padding:20px 0 0;border-top:1px solid var(--line);min-height:170px}.line{gap:6px}#selection{font-size:18px;font-weight:680}#reset{font-size:14px;flex-shrink:0;padding:4px 0 4px 8px}#choices{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:13px 0 10px;font-size:15px;color:var(--dim)}.pick{display:inline-grid;place-items:center;font-size:15px;color:var(--accent);font-weight:650;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;font-variant-numeric:tabular-nums}.hint{color:var(--dim);font-size:14px;line-height:1.55;max-width:47ch}
+#board{display:block;width:100%;max-height:665px;touch-action:manipulation;user-select:none}#board g{cursor:pointer}#board path{fill:var(--mint);stroke:var(--outline);stroke-width:1.65;stroke-linejoin:round}#board .six path{fill:var(--apricot)}#board text{font:600 15px 'Segoe UI',Arial,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none}#board .muted path{fill:var(--ghost);stroke:var(--faint)}#board .muted text{fill:var(--dim);opacity:.72}#board .active path{fill:var(--selected)}#board .active text{fill:var(--selectedText)}#board g:is(:hover,:focus-visible) path{stroke:var(--accent);stroke-width:3.5}#board g:focus-visible{outline:2px dashed var(--accent);outline-offset:1px}figcaption{text-align:center;color:var(--dim);font-size:11px;letter-spacing:.08em;padding:10px 0 0}
+#proof{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:40px 0 32px}h2{font:normal 37px/1.22 var(--serif);letter-spacing:-.04em;margin:8px 0 18px}h2:lang(zh-CN){font:650 29px/1.35 system-ui,'Microsoft YaHei',sans-serif;letter-spacing:-.03em}#proof p:not(.eyebrow){font-size:15px;margin:14px 0;line-height:1.7}table{font-size:15px;width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:6px 0 18px}th,td{border-bottom:1px solid var(--line);padding:10px 5px}th{font-size:13px;color:var(--dim);font-weight:530}th:first-child,td:first-child{text-align:left}tbody tr:last-child{color:var(--accent);font-weight:700}details{border-top:1px solid var(--line);padding:15px 0;font-size:15px}summary{font-weight:600;color:var(--accent);cursor:pointer}pre{line-height:1.45;font-size:14px;overflow:auto;tab-size:4}footer{border-top:1px solid var(--line);gap:12px 24px;flex-wrap:wrap;color:var(--dim);font-size:13px;padding:24px 0 34px}footer .credits{width:100%;font-size:12px}footer .refs{display:flex;gap:8px 24px;flex-wrap:wrap}
+@media(max-width:960px){main{padding:0 25px}.hero{column-gap:4%;grid-template-columns:46fr 50fr}.legend{gap:9px 13px;font-size:14px}body{font-size:16px}#choices{gap:5px}.pick{width:33px;height:33px}#selection{font-size:16px}#proof{gap:5%}h2{font-size:32px}}
+@media(max-width:760px){main{max-width:560px;padding:0 5%}header{min-height:59px}.brand span{display:none}nav{gap:18px;font-size:13px}#language{padding:3px 10px;min-width:62px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:23px 0 18px;gap:0}article,.inspect{width:100%}.eyebrow{font-size:11px}h1{font-size:72px;margin:1px 0 8px}article>p:not(.eyebrow){font-size:15px;max-width:none;line-height:1.5}.legend{margin:14px 0;gap:7px 17px;font-size:13px}.legend>div{gap:6px}.legend i{width:13px;height:13px}figure{order:1}#board text{font-size:17px}figcaption{padding:7px 0 12px;font-size:10px}.inspect{order:2;min-height:132px;padding:11px 0 0}#selection{font-size:16px}#choices{font-size:14px;margin:6px 0 7px}.hint{font-size:13px}#proof{display:block;padding:22px 0 16px}h2,h2:lang(zh-CN){font-size:27px;margin:5px 0 12px}#proof p:not(.eyebrow){margin:10px 0;font-size:14px}table{font-size:14px;margin-top:16px}th{font-size:12px}pre{font-size:12px}footer{font-size:12px}footer .refs{gap:6px 14px}}
+@media(prefers-color-scheme:dark){:root{--paper:#132329;--ink:#eff5f1;--dim:#afc5c4;--line:#3b5358;--accent:#87deca;--mint:#225d55;--apricot:#864a24;--ghost:#21353b;--faint:#375259;--selected:#f6f1dd;--selectedText:#102828;--outline:#101f22}.legend i{border-color:#a2b3ae}}
+@media print{header,details,footer,.inspect{display:none}.hero{grid-template-columns:40% 56%;gap:4%}#board{max-height:460px;print-color-adjust:exact}#proof{display:block}body{font-size:12px}h1{font-size:64px}#board .muted path{fill:var(--mint);stroke:var(--outline)}#board .active path{fill:var(--mint)}#board .six:is(.muted,.active) path{fill:var(--apricot)}#board g:is(.active,.muted) text{fill:var(--ink);opacity:1}}
+</style>
+</head>
+<body><main>
+<header>
+  <div class="brand"><svg width="21" height="30" viewBox="0 0 21 32" aria-hidden="true"><path fill="var(--accent)" d="M0 0h10v10H0zM0 11h10v10H0zM0 22h10v10H0z"/><path fill="var(--apricot)" d="M11 22h10v10H11z"/></svg><b>L76</b><span lang="en">Balanced tilings</span><span lang="zh-CN">平衡铺砖</span></div>
+  <nav><a href="#proof"><span lang="en">Why 76?</span><span lang="zh-CN">为什么是 76？</span> ↓</a><button type="button" id="language">中文</button></nav>
+</header>
+<section class="hero">
+  <article>
+    <p class="eyebrow"><span lang="en">L tetrominoes</span><span lang="zh-CN">L 形四格砖</span>　/　{4, 6}</p>
+    <h1>76 <span lang="en">tiles</span><span lang="zh-CN">块砖</span></h1>
+    <p lang="en">Can fewer than 144 identical L shapes fill a rectangle, half with four neighbours and half with six? <strong>Yes. This 16&nbsp;×&nbsp;19 tiling is the smallest.</strong></p>
+    <p lang="zh-CN">能否用少于 144 块相同的 L 形砖铺满长方形，让一半各有 4 个邻居，另一半各有 6 个？<strong>可以。这张 16&nbsp;×&nbsp;19 的铺法就是最小解。</strong></p>
+    <div class="legend"><div><i></i><span lang="en">4 neighbours · 38</span><span lang="zh-CN">4 个邻居 · 38 块</span></div><div><i></i><span lang="en">6 neighbours · 38</span><span lang="zh-CN">6 个邻居 · 38 块</span></div></div>
+  </article>
+  <div class="inspect">
+    <div class="line"><span id="selection" aria-live="polite"></span><button type="button" id="reset" disabled><span lang="en">Reset</span><span lang="zh-CN">看全图</span> ↺</button></div>
+    <div id="choices"></div>
+    <p class="hint" lang="en">Count a pair once, even if it shares several edges. Touching at a corner doesn’t count.</p><p class="hint" lang="zh-CN">只碰角不算邻居。两块砖共用多段边，也只算一对。</p>
+  </div>
+  <figure>
+    <svg id="board" xmlns="http://www.w3.org/2000/svg" role="group" viewBox="-2 -2 516 612"></svg>
+    <figcaption><span lang="en">16 × 19 grid　/　190 adjacent pairs</span><span lang="zh-CN">16 列 × 19 行　/　190 对邻居</span></figcaption>
+    <noscript>Enable JavaScript to explore the board, or see the grid below. 启用 JavaScript 查看互动图，或查看下方编号矩阵。</noscript>
+  </figure>
+</section>
+<section id="proof">
+  <div>
+    <p class="eyebrow"><span lang="en">Exhaustive search</span><span lang="zh-CN">穷举计算</span></p>
+    <h2 lang="en">Why not fewer?</h2><h2 lang="zh-CN">怎样排除更小的长方形？</h2>
+    <p lang="en">Each L covers four cells and may be turned or flipped. Equal groups require an even number of tiles. A tile with six neighbours needs at least six other tiles. So the area must be at least 32 and divisible by eight. Excluding strips of width one, which cannot fit an L, leaves 156 smaller rectangles and four of area 304, counting each size once.</p>
+    <p lang="zh-CN">每块 L 形砖占四格，可以旋转或翻面。两类等多要求总块数为偶数；要有一块砖能接触另外六块，至少需要八块砖。因此面积不小于 32，且是 8 的倍数。长宽互换只算一次，排除宽为 1 的长条，剩下 156 种更小的尺寸，以及 4 种面积为 304 的尺寸。</p>
+    <p lang="en">Reserve two middle rows and work inwards from both ends. No L spans four rows, so none can reach across the band into both outer regions. Assign tiles entirely in the band to the top half. Join halves that cover the band exactly once, then recount every contact.</p>
+    <p lang="zh-CN">中间留两行，从上下两端往中间铺。L 形砖最多跨三行，不可能同时碰到中间带上方和下方的区域。完全在中间带内的砖归上半部处理。把中间带占位恰好互补的上下两半拼合，再逐边重算所有邻居。</p>
+    <p lang="en">If a placed tile already touches <i>d</i> tiles and borders <i>r</i> empty cells, it can gain at most <i>r</i> neighbours, and at least one if <i>r</i> is positive. Stop a branch if neither four nor six is possible.</p>
+    <p lang="zh-CN">若某块砖已有 <i>d</i> 个邻居，周围还有 <i>r</i> 个不同的空格，它最多再增加 <i>r</i> 个邻居；只要还有空格，就至少增加一个。若最终不可能恰好有 4 个或 6 个邻居，就可以放弃这个分支。</p>
+  </div>
+  <div>
+    <table><thead><tr><th><span lang="en">Rectangle</span><span lang="zh-CN">尺寸</span></th><th><span lang="en">Only 4 or 6</span><span lang="zh-CN">仅有 4 邻或 6 邻</span></th><th><span lang="en">Balanced</span><span lang="zh-CN">两类等多</span></th></tr></thead>
+    <tbody><tr><td>8 × 12</td><td>1</td><td>0</td></tr><tr><td>12 × 22</td><td>16</td><td>0</td></tr><tr><td>12 × 24</td><td>104</td><td>0</td></tr><tr><td>16 × 19</td><td>20</td><td>4</td></tr></tbody></table>
+    <p lang="en">Only these four sizes admit tilings with every degree in {4, 6}. Only the last has equal populations. Its four solutions are reflections and rotations of one tiling. A second program filled each board row by row and found the same balanced counts.</p>
+    <p lang="zh-CN">只有这四种尺寸能让每块砖都有 4 个或 6 个邻居。只有最后一种能让两类等多。它的四种解只是同一铺法的旋转和镜像。另一套程序直接逐行铺满整板，得到的平衡解数量逐项一致。</p>
+    <p lang="en"><strong>The picture alone beats 144.</strong> The minimum and uniqueness rely on exhaustive computation, not just the picture. No rotational symmetry was assumed.</p>
+    <p lang="zh-CN"><strong>只看这张图，就能确认少于 144 块可行。</strong>最小性和唯一性则依赖穷举计算。整个搜索都没有预设旋转对称性。</p>
+  </div>
+</section>
+<details><summary><span lang="en">The 19 × 16 matrix of tile numbers</span><span lang="zh-CN">逐格查看编号矩阵（19 行 × 16 列）</span></summary><pre id="grid"> 1  1  1  2  2  2  3  3  3  4  5  5  5  6  6  6
+ 7  8  1  9  9  2  3 10 10  4  5 11 11  6 12 13
+ 7  8  8  8  9 14 14 10  4  4 15 11 12 12 12 13
+ 7  7 16 16  9 14 17 10 15 15 15 11 18 18 13 13
+19 19 19 16 20 14 17 21 21 21 22 22 22 18 23 23
+19 24 24 16 20 17 17 21 25 26 26 26 22 18 27 23
+28 28 24 20 20 29 25 25 25 30 30 26 27 27 27 23
+31 28 24 29 29 29 32 32 32 30 33 33 34 35 35 35
+31 28 36 37 37 37 32 38 38 30 33 39 34 34 34 35
+31 31 36 37 40 40 40 38 41 41 33 39 42 42 43 43
+44 45 36 36 40 46 46 38 47 41 48 39 39 42 49 43
+44 45 45 45 50 46 47 47 47 41 48 48 48 42 49 43
+44 44 50 50 50 46 51 52 53 53 53 54 54 54 49 49
+55 55 56 56 57 57 51 52 52 52 53 54 58 58 59 59
+55 60 60 56 57 61 51 51 62 62 63 63 58 64 64 59
+55 60 65 56 57 61 61 61 66 62 67 63 58 68 64 59
+69 60 65 70 71 72 66 66 66 62 67 63 73 68 64 74
+69 65 65 70 71 72 72 72 75 76 67 67 73 68 68 74
+69 69 70 70 71 71 75 75 75 76 76 76 73 73 74 74</pre></details>
+<details><summary><span lang="en">All 76 neighbour lists</span><span lang="zh-CN">查看 76 块砖各自的邻居</span></summary><pre id="neighbours"></pre></details>
+<footer>
+  <div class="refs"><a href="https://github.com/yuhub233/L-Tetromino-76" target="_blank" rel="noopener noreferrer"><span lang="en">Code &amp; evidence</span><span lang="zh-CN">代码与核验资料</span> · GitHub ↗</a><a href="https://erich-friedman.github.io/mathmagic/1119.html" target="_blank" rel="noopener noreferrer">Erich Friedman · Math Magic ↗</a><a href="https://gist.github.com/Kapersky1337/37ba671c386670441988cfeb7d9b44cd/7574a7055d451a613e9f63b98c0a0849b38e14e2" target="_blank" rel="noopener noreferrer">Zeel Patel · The 28 question marks ↗</a></div>
+  <span lang="en">13 December 2026</span><span lang="zh-CN">2026 年 12 月 13 日</span>
+  <div class="credits">© 2026 L-Tetromino-76 contributors · <span lang="en">Text, figures and data compilation:</span><span lang="zh-CN">图文与数据编排：</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <span lang="en">Code: MIT (notice in source). AI-assisted research, not peer reviewed.</span><span lang="zh-CN">代码：MIT（声明见源码）。研究由 AI 协助，未经同行评审。</span></div>
+</footer>
+</main>
+<!-- Code only. The visible text, diagrams and data compilation are offered under CC BY 4.0.
+MIT License
+
+Copyright (c) 2026 L-Tetromino-76 contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+-->
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const board = byId('board');
+const grid = byId('grid').textContent.trim().split(/\n/).map(s => s.trim().split(/\s+/).map(Number));
+const cells = Array.from({length:77}, () => []);
+const contacts = cells.map(() => new Set());
+const tiles = new Map();
+const steps = [[0,-1],[1,0],[0,1],[-1,0]];
+const at = (x,y) => grid[y]?.[x] || 0;
+const neighbours = id => Array.from(contacts[id]).sort((a,b) => a-b);
+for (const [y,row] of grid.entries()) for (const [x,id] of row.entries()) {
+  cells[id].push([x,y]);
+  for (const [dx,dy] of steps) {
+    const other = at(x+dx,y+dy);
+    if (other && other !== id) contacts[id].add(other);
+  }
+}
+if (grid.length !== 19 || grid.some(row => row.length !== 16) || cells.slice(1).some(c => c.length !== 4) ||
+    [4,6].some(d => contacts.filter(s => s.size === d).length !== 38)) throw Error('Invalid grid');
+function svg(tag,attributes) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for (const [key,value] of Object.entries(attributes)) el.setAttribute(key,value);
+  return el;
+}
+// Walk the clockwise exterior edges of one tile. Internal cell edges disappear.
+function outline(id) {
+  const next = new Map();
+  for (const [x,y] of cells[id]) {
+    const corners = [[x,y],[x+1,y],[x+1,y+1],[x,y+1]].map(([a,b]) => `${a*32},${b*32}`);
+    steps.forEach(([dx,dy],i) => {
+      if (at(x+dx,y+dy) !== id) next.set(corners[i],corners[(i+1)%4]);
+    });
+  }
+  let key = next.keys().next().value;
+  const vertices = [];
+  while (next.has(key)) {
+    vertices.push(key);
+    const value = next.get(key); next.delete(key); key = value;
+  }
+  if (vertices.length !== 10 || key !== vertices[0]) throw Error('Invalid boundary');
+  return 'M' + vertices.join('L') + 'Z';
+}
+let selected = 0;
+let zh = document.documentElement.lang === 'zh-CN';
+const tileTitle = id => zh ? `${id} 号砖 · ${contacts[id].size} 个邻居` : `Tile ${id} · ${contacts[id].size} neighbours`;
+for (let id=1; id<=76; id++) {
+  const group = svg('g',{'data-id':id,role:'button',tabindex:0,class:contacts[id].size===6?'six':'four'});
+  const [x,y] = cells[id].find(([x,y]) =>
+    (at(x-1,y)===id && at(x+1,y)===id) || (at(x,y-1)===id && at(x,y+1)===id));
+  const text = svg('text',{x:x*32+16,y:y*32+21}); text.textContent = id;
+  group.append(svg('path',{d:outline(id)}),text);
+  group.addEventListener('click',() => choose(selected===id ? 0 : id));
+  group.addEventListener('keydown',event => {
+    if (['Enter',' '].includes(event.key)) {event.preventDefault();choose(selected===id ? 0 : id);}
+    if (['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(event.key)) {
+      event.preventDefault(); const direction = ['ArrowLeft','ArrowUp'].includes(event.key) ? -1 : 1;
+      tiles.get((id+direction+75)%76+1).focus();
+    }
+  });
+  board.append(group); tiles.set(id,group);
+}
+function choose(id) {
+  selected = id;
+  for (const [n,group] of tiles) {
+    group.setAttribute('aria-pressed',String(n===id));
+    group.classList.toggle('active',n===id);
+    group.classList.toggle('muted',id!==0 && n!==id && !contacts[id].has(n));
+  }
+  byId('selection').textContent = id ? tileTitle(id) : (zh?'点一块砖，数一数邻居':'Choose a tile to see its neighbours');
+  byId('reset').disabled = !id;
+  const list = byId('choices');
+  list.replaceChildren(id ? (zh?'邻居：':'Touches:') : (zh?'试试：':'Try:'));
+  for (const n of id ? neighbours(id) : [1,38]) {
+    const b = document.createElement('button'); b.type='button'; b.className='pick'; b.textContent=n;
+    b.setAttribute('aria-label',zh?`选择 ${n} 号砖`:`Select tile ${n}`);
+    b.addEventListener('click',e => {choose(n); if (!e.detail) tiles.get(n).focus();});
+    list.append(b);
+  }
+}
+function localize() {
+  document.documentElement.lang = zh?'zh-CN':'en';
+  document.title = zh?'76 块 L 形四格砖的平衡铺法':'76 L tetrominoes in a balanced rectangle';
+  byId('language').textContent = zh?'English':'中文';
+  board.setAttribute('aria-label',zh?'16 列 19 行，76 块可选的 L 形砖':'Select any of the 76 L tiles on a 16 by 19 board');
+  const listing = [zh?'砖号   邻居数   邻居编号':'Tile   Degree   Neighbours'];
+  for (const [id,group] of tiles) {
+    group.setAttribute('aria-label',tileTitle(id));
+    listing.push(`${String(id).padStart(4)}        ${contacts[id].size}   ${neighbours(id).join(' ')}`);
+  }
+  byId('neighbours').textContent = listing.join('\n');
+  choose(selected);
+}
+byId('language').addEventListener('click',() => {zh=!zh;localize();});
+byId('reset').addEventListener('click',() => choose(0));
+document.addEventListener('keydown',event => {if (event.key==='Escape') choose(0);});
+localize();
+</script>
+</body>
+</html>
